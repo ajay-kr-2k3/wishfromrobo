@@ -55,7 +55,7 @@
 
 <body>
 
-  <iframe id="pageFrame" src="countdown.html?v=2027"></iframe>
+  <iframe id="pageFrame" src="countdown.html?v=20261231"></iframe>
 
   <audio id="bgMusic" loop preload="auto">
     <source src="new-year-music.mp3" type="audio/mpeg">
@@ -109,7 +109,7 @@
 
     window.addEventListener("pageshow", function (event) {
       if (event.persisted) {
-        window.location.reload();
+        pageFrame.src = "countdown.html?v=" + Date.now();
       }
     });
   </script>
