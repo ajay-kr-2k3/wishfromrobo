@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year 2027</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #08061a;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    #musicBtn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999999;
+      padding: 12px 20px;
+      border: 1px solid #ffd77a;
+      border-radius: 30px;
+      background: rgba(15, 10, 35, 0.92);
+      color: #ffd77a;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 18px rgba(255, 215, 122, 0.2);
+    }
+
+    #musicBtn:hover {
+      background: #25183d;
+    }
+  </style>
+</head>
+
+<body>
+
+  <iframe id="pageFrame" src="countdown.html"></iframe>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="new-year-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="musicBtn">🔇 Music Off</button>
+
+  <script>
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const pageFrame = document.getElementById("pageFrame");
+
+    music.volume = 0.25;
+
+    let isPlaying = false;
+
+    musicBtn.addEventListener("click", async () => {
+      if (!isPlaying) {
+        try {
+          await music.play();
+          isPlaying = true;
+          musicBtn.textContent = "🔊 Music On";
+        } catch (error) {
+          musicBtn.textContent = "⚠️ Tap to Play";
+        }
+      } else {
+        music.pause();
+        isPlaying = false;
+        musicBtn.textContent = "🔇 Music Off";
+      }
+    });
+
+    // Hide the old music button inside each page.
+    pageFrame.addEventListener("load", () => {
+      try {
+        const childDoc = pageFrame.contentDocument;
+
+        const oldButton = childDoc.getElementById("snd");
+        if (oldButton) {
+          oldButton.style.display = "none";
+        }
+
+        const oldMusic = childDoc.getElementById("bgMusic");
+        if (oldMusic) {
+          oldMusic.pause();
+        }
+      } catch (error) {
+        console.log("Page loaded");
+      }
+    });
+  </script>
+
+</body>
+</html>

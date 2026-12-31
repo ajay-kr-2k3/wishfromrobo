@@ -1,0 +1,1066 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Midnight 2027 Surprise</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Outfit:wght@300;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold: #ffd77a;
+      --ink: #fbf7ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: #05030f;
+      color: var(--ink);
+      font: 300 16px/1.5 Outfit, system-ui, sans-serif;
+      text-align: center;
+    }
+
+    #bg, canvas, .screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #bg {
+      background:
+        radial-gradient(60% 50% at 30% 20%, #35166688, transparent),
+        radial-gradient(60% 50% at 75% 75%, #12336c88, transparent),
+        linear-gradient(#08061a, #170b33);
+      animation: drift 14s ease-in-out infinite alternate;
+      transition: opacity 1s;
+    }
+
+    @keyframes drift {
+      to {
+        transform: scale(1.2) translate(3%, -3%);
+      }
+    }
+
+    canvas {
+      pointer-events: none;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: safe center;
+      overflow: hidden auto;
+      padding:
+        calc(16px + env(safe-area-inset-top, 0px))
+        16px
+        calc(64px + env(safe-area-inset-bottom, 0px));
+      gap: min(2.2vh, 18px);
+    }
+
+    [data-p="wait"] #wait,
+    [data-p="final"] #final,
+    [data-p="zero"] #final,
+    [data-p="party"] #party {
+      display: flex;
+    }
+
+    h1, h2, .num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      font-weight: 600;
+    }
+
+    .small {
+      letter-spacing: .3em;
+      color: var(--gold);
+      font-size: .8rem;
+    }
+
+    /* COUNTDOWN */
+
+    .glass {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(6px, 2vw, 28px);
+      width: min(820px, 100%);
+      padding: clamp(14px, 3vw, 34px);
+      border: 1px solid #ffd77a55;
+      border-radius: 28px;
+      background: #ffffff0d;
+      backdrop-filter: blur(14px);
+      box-shadow:
+        0 0 60px #9d7bff44,
+        inset 0 0 30px #ffd77a14;
+    }
+
+    .glass b {
+      display: block;
+      font: 700 clamp(2.4rem, 10vw, 6rem)/1 "Cormorant Garamond", serif;
+      font-variant-numeric: tabular-nums lining-nums;
+      text-shadow: 0 0 24px #ffd77a99;
+    }
+
+    .glass span {
+      font-size: .7rem;
+      letter-spacing: .15em;
+    }
+
+    .tick {
+      animation: tick .5s;
+    }
+
+    @keyframes tick {
+      from {
+        opacity: .3;
+        transform: translateY(-8px);
+      }
+    }
+
+    .q {
+      max-width: 640px;
+      font: italic 500 clamp(1rem, 2.4vh, 1.35rem)/1.45 "Cormorant Garamond", serif;
+      color: #d9d0f5;
+    }
+
+    /* FINAL COUNTDOWN */
+
+    #num {
+      font-size: min(65vw, 62vh);
+      font-weight: 700;
+      font-variant-numeric: lining-nums;
+      color: #fff4cf;
+      text-shadow:
+        0 0 40px #ffc24a,
+        0 0 100px #ffac3a88;
+    }
+
+    .pulse {
+      animation: pulse 1s ease-out both;
+    }
+
+    @keyframes pulse {
+      0% {
+        opacity: 0;
+        transform: scale(.4);
+      }
+      20% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+      75% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: .15;
+        transform: scale(1.15);
+      }
+    }
+
+    .zoom {
+      animation: zoom 1s cubic-bezier(.7, 0, .9, .5) both;
+    }
+
+    @keyframes zoom {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(28);
+        opacity: 0;
+      }
+    }
+
+    /* GOLD TEXT */
+
+    .gold {
+      background: linear-gradient(
+        100deg,
+        #c79638,
+        #fff6cc,
+        #ffd77a,
+        #c79638
+      ) 0/300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px #ffb83a88);
+      animation: shine 6s linear infinite;
+    }
+
+    @keyframes shine {
+      to {
+        background-position: 300%;
+      }
+    }
+
+    .rev {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px) scale(.94);
+      transition: 1.2s;
+    }
+
+    .rev.on {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    #party {
+      gap: clamp(10px, 2.2vh, 20px);
+    }
+
+    .greeting-block {
+      width: min(900px, 94vw);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .from-label {
+      align-self: flex-start;
+      margin-left: 13.5%;
+      color: var(--ink);
+      font: 500 clamp(.9rem, 1.7vw, 1.2rem)/1.35 Outfit, sans-serif;
+      letter-spacing: .01em;
+      text-shadow: 0 2px 10px #0008;
+    }
+
+    .greeting-title {
+      width: 100%;
+      color: var(--ink);
+      font: 500 clamp(3.1rem, 7vw, 5.4rem)/1.08 Outfit, sans-serif;
+      letter-spacing: -.045em;
+      text-align: center;
+      text-shadow: 0 2px 10px #0008;
+    }
+
+    .everyone-block {
+      width: min(900px, 94vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .everyone {
+      color: var(--ink);
+      font: 500 clamp(2rem, 4vw, 3rem)/1.15 Outfit, sans-serif;
+      text-align: center;
+      text-shadow: 0 2px 10px #0008;
+    }
+
+    /* FAMILY WISHES */
+
+    #quote {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #family {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      max-width: 640px;
+      padding: 14px 18px;
+      border-radius: 22px;
+      background: #08051899;
+      border: 1px solid #ffd77a33;
+      font-size: clamp(.9rem, 2vh, 1.05rem);
+      text-shadow: 0 2px 10px #000, 0 0 24px #000;
+    }
+
+    .sig {
+      font: 400 clamp(2rem, 5.5vh, 3.2rem)/1.3 "Great Vibes", cursive;
+      padding: 0 14px;
+      clip-path: inset(0 100% 0 0);
+    }
+
+    .on .sig {
+      clip-path: inset(0);
+      transition: clip-path 2.4s 1s;
+    }
+
+    .next-btn {
+      margin-top: calmp(20px, 4vh, 45px);
+      max-width: 100%;
+      padding: 13px 38px;
+      border: 1px solid #ffd77a;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #c79638, #ffe6a0);
+      color: #170b33;
+      font: 600 1rem Outfit, sans-serif;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px);
+      transition: .8s ease;
+      box-shadow: 0 0 25px #ffd77a33;
+    }
+
+    .next-btn.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .next-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 35px #ffd77a77;
+    }
+
+    /* =================================
+       MOBILE GREETING LAYOUT
+    ================================= */
+
+    @media (max-width: 600px) {
+
+      #party {
+        align-items: stretch;
+        padding-left: clamp(22px, 6vw, 34px);
+        padding-right: clamp(22px, 6vw, 34px);
+        gap: calmp(12px, 2vh, 20px);
+      }
+
+      .next-btn {
+        padding: 12px 30px;
+        font-size: 0.95rem;
+      }
+
+      .greeting-block {
+        width: 100%;
+      }
+
+      .from-label {
+        margin-left: 0;
+        font-size: clamp(.85rem, 3.8vw, 1.05rem);
+      }
+
+      .greeting-title {
+        text-align: left;
+        font-size: clamp(2.5rem, 9vw, 3.7rem);
+        line-height: 1.08;
+      }
+
+      .everyone-block {
+        width: 100%;
+      }
+
+      .everyone {
+        font-size: clamp(2rem, 7.5vw, 2.8rem);
+      }
+
+      #quote, #family {
+        width: 100%;
+        align-self: center;
+      }
+    }
+
+    @media (max-height: 500px) {
+      .screen {
+        justify-content: flex-start;
+        gap: 10px;
+        padding-top: 12px;
+        padding-bottom: 20px;
+      }
+    
+      #num {
+        font-size: min(45vw, 75vh);
+      }
+    
+      .next-btn {
+        margin-top: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+      }
+
+      .rev {
+        transition: opacity 1s ease, transform 1s ease, visibility 1s ease !important;
+      }
+    }
+  </style>
+</head>
+
+<body data-p="">
+
+  <div id="bg"></div>
+  <canvas aria-hidden="true" id="sky"></canvas>
+
+  <main>
+
+    <!-- LIVE COUNTDOWN -->
+
+    <section class="screen" id="wait">
+
+      <p class="small">THE WAIT IS ALMOST OVER</p>
+
+      <h1>Something Magical Is Coming...</h1>
+
+      <div class="glass" role="timer">
+
+        <div>
+          <b id="d"></b>
+          <span>DAYS</span>
+        </div>
+
+        <div>
+          <b id="h"></b>
+          <span>HOURS</span>
+        </div>
+
+        <div>
+          <b id="m"></b>
+          <span>MINUTES</span>
+        </div>
+
+        <div>
+          <b id="s"></b>
+          <span>SECONDS</span>
+        </div>
+
+      </div>
+
+      <p class="q">
+        &ldquo;Every ending brings a beautiful new beginning.
+        Get ready to welcome a year full of hope, happiness,
+        and endless possibilities.&rdquo;
+      </p>
+
+      <p>
+        2026 is preparing to become a beautiful memory... ✨
+      </p>
+
+    </section>
+
+    <!-- FINAL 10 SECOND COUNTDOWN -->
+
+    <section class="screen" id="final">
+
+      <div aria-live="assertive" class="num" id="num"></div>
+
+    </section>
+
+    <!-- NEW YEAR CELEBRATION -->
+
+    <section class="screen" id="party">
+
+      <div class="rev greeting-block" id="fromRobo">
+        <p class="from-label">FROM ROBO</p>
+      </div>
+
+      <div class="rev greeting-block" id="greet">
+        <h2 class="greeting-title">Happy New Year,</h2>
+      </div>
+
+      <div class="rev everyone-block" id="everyoneReveal">
+        <h1 class="everyone">Everyone!</h1>
+
+      </div>
+
+      <!-- BEAUTIFUL QUOTE -->
+
+      <div class="rev" id="quote">
+
+        <p class="q">
+          &ldquo;May this New Year bring endless happiness,
+          countless blessings, beautiful memories, and new
+          reasons to smile. May every dream find its wings
+          and every day bring you closer to your happiness.&rdquo;
+        </p>
+
+      </div>
+
+      <button class="next-btn" id="continueBtn">
+        Continue <span>→</span>
+      </button>
+
+    </section>
+
+  </main>
+
+  <script>
+
+    // MIDNIGHT TARGET: INDIA TIME
+    const TARGET = Date.parse('2026-12-31T16:40:00+05:30');
+
+    const $ = s => document.querySelector(s);
+
+    const calm = matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    const offset =
+      location.hash === '#rehearsal'
+        ? TARGET - 13000 - Date.now()
+        : location.hash === '#after'
+        ? TARGET + 60000 - Date.now()
+        : 0;
+
+    const now = () => Date.now() + offset;
+
+    let phase = '';
+    let shown = null;
+    let party = 0;
+    let nextRocket = 0;
+
+    /* SOUND SYSTEM */
+
+    let ac = null;
+    let music = 0;
+    let note = 0;
+
+    function tone(f, dur, vol, end) {
+
+      if (!ac) return;
+
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      const t = ac.currentTime;
+
+      o.frequency.setValueAtTime(f, t);
+
+      if (end) {
+        o.frequency.exponentialRampToValueAtTime(
+          end,
+          t + dur
+        );
+      }
+
+      g.gain.setValueAtTime(vol, t);
+
+      g.gain.exponentialRampToValueAtTime(
+        .001,
+        t + dur
+      );
+
+      o.connect(g).connect(ac.destination);
+
+      o.start();
+      o.stop(t + dur);
+    }
+
+    function bang() {
+
+      if (!ac) return;
+
+      const b = ac.createBuffer(
+        1,
+        ac.sampleRate * .8,
+        ac.sampleRate
+      );
+
+      const a = b.getChannelData(0);
+
+      for (let i = 0; i < a.length; i++) {
+
+        a[i] =
+          (Math.random() * 2 - 1) *
+          (1 - i / a.length) ** 3;
+
+      }
+
+      const s = ac.createBufferSource();
+      const f = ac.createBiquadFilter();
+      const g = ac.createGain();
+
+      s.buffer = b;
+
+      f.type = 'lowpass';
+      f.frequency.value = 900;
+
+      g.gain.value = .3;
+
+      s.connect(f).connect(g).connect(ac.destination);
+
+      s.start();
+    }
+
+    /* CANVAS FIREWORKS */
+
+    const cv = $('#sky');
+    const x = cv.getContext('2d');
+
+    const small =
+      innerWidth < 700 ||
+      (navigator.hardwareConcurrency || 8) <= 4;
+
+    let W, H;
+    let P = [];
+    let rockets = [];
+
+    function size() {
+
+      const r = Math.min(
+        devicePixelRatio || 1,
+        small ? 1.5 : 2
+      );
+
+      W = innerWidth;
+      H = innerHeight;
+
+      cv.width = W * r;
+      cv.height = H * r;
+
+      x.setTransform(r, 0, 0, r, 0, 0);
+
+    }
+
+    size();
+
+    addEventListener('resize', size);
+
+    const R = (a, b) =>
+      a + Math.random() * (b - a);
+
+    const C = [
+      '#ffd77a',
+      '#ff6fb5',
+      '#5cd6ff',
+      '#9d7bff',
+      '#7dffb0',
+      '#ff8a5c'
+    ];
+
+    const pick = () =>
+      C[Math.random() * C.length | 0];
+
+    const stars = Array.from(
+      { length: small ? 60 : 130 },
+      () => [
+        Math.random(),
+        Math.random(),
+        R(.4, 1.6),
+        R(0, 6)
+      ]
+    );
+
+    function add(px, py, vx, vy, c, r, g, d) {
+
+      if (P.length < (small ? 800 : 2000)) {
+
+        P.push({
+          x: px,
+          y: py,
+          vx,
+          vy,
+          c,
+          r,
+          g,
+          d,
+          l: 1
+        });
+
+      }
+
+    }
+
+    function launch() {
+
+      rockets.push({
+
+        x: R(.08, .92) * W,
+        y: H,
+        vx: R(-.8, .8),
+        top: R(.08, .48) * H,
+        v: R(.9, 1.25),
+        c: pick(),
+        type: Math.random() * 4 | 0
+
+      });
+
+      tone(R(300, 500), .7, .04, 1400);
+
+    }
+
+    // 0 circle
+    // 1 star
+    // 2 golden glitter
+    // 3 colourful radial
+
+    function explode(r) {
+
+      const n = small ? 60 : 110;
+      const k = Math.min(1.2, W / 1000 + .5);
+
+      for (let i = 0; i < n; i++) {
+
+        const a = i / n * 6.283;
+
+        let s = r.type === 0 ? 4.5 : R(1, 6);
+
+        if (r.type === 1) {
+          s = 2 + 4 * Math.abs(Math.cos(a * 2.5)) ** 3;
+        }
+
+        add(
+          r.x,
+          r.y,
+          Math.cos(a) * s * k,
+          Math.sin(a) * s * k,
+          r.type === 2
+            ? '#ffd77a'
+            : r.type === 3
+            ? pick()
+            : r.c,
+          R(1, 2.8),
+          r.type === 2 ? .07 : .04,
+          r.type === 2
+            ? R(.006, .012)
+            : R(.01, .018)
+        );
+
+      }
+
+      bang();
+
+    }
+
+    const dot = (px, py, r, c, a) => {
+
+      x.globalAlpha = a;
+      x.fillStyle = c;
+
+      x.beginPath();
+      x.arc(px, py, r, 0, 7);
+      x.fill();
+
+    };
+
+    let last = 0;
+
+    function draw(t, dt) {
+
+      x.globalCompositeOperation = 'source-over';
+
+      x.clearRect(0, 0, W, H);
+
+      if (phase !== 'zero') {
+
+        for (const [a, b, r, p] of stars) {
+
+          dot(
+            a * W,
+            ((b * H - t * .004 * r) % H + H) % H,
+            r,
+            '#ffe9b0',
+            (.35 + .3 * Math.sin(t / 700 + p)) *
+              (phase === 'final' ? .4 : 1)
+          );
+
+        }
+
+      }
+
+      x.globalCompositeOperation = 'lighter';
+
+      rockets = rockets.filter(r => {
+
+        r.x += r.vx * dt;
+
+        r.y -=
+          Math.max(4, (r.y - r.top) * .04) *
+          r.v *
+          dt;
+
+        add(
+          r.x,
+          r.y,
+          R(-.3, .3),
+          R(.5, 1.5),
+          '#ffd77a',
+          1.6,
+          .02,
+          .04
+        );
+
+        dot(r.x, r.y, 3, r.c, 1);
+
+        if (r.y <= r.top + 4) {
+
+          explode(r);
+          return false;
+
+        }
+
+        return true;
+
+      });
+
+      P = P.filter(p => {
+
+        const drag = .97 ** dt;
+
+        p.vx *= drag;
+        p.vy = p.vy * drag + p.g * dt;
+
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+
+        p.l -= p.d * dt;
+
+        if (p.l <= 0) return false;
+
+        const tw = p.l < .4 ? R(.3, 1) : 1;
+
+        dot(
+          p.x,
+          p.y,
+          p.r * 2.8,
+          p.c,
+          p.l * .12 * tw
+        );
+
+        dot(
+          p.x,
+          p.y,
+          p.r,
+          p.c,
+          p.l * tw
+        );
+
+        return true;
+
+      });
+
+      x.globalAlpha = 1;
+
+    }
+
+    /* TIME-BASED STATE MACHINE */
+
+    function setPhase(p) {
+
+      if (phase === p) return;
+
+      phase = document.body.dataset.p = p;
+
+      $('#bg').style.opacity =
+        p === 'final'
+          ? .35
+          : p === 'zero'
+          ? 0
+          : p === 'party'
+          ? .6
+          : 1;
+
+    }
+
+    function state(t) {
+
+      const left = TARGET - now();
+
+      // NORMAL LIVE COUNTDOWN
+
+      if (left > 10000) {
+
+        setPhase('wait');
+
+        const s = Math.ceil(left / 1000);
+
+        [
+          s / 86400 | 0,
+          (s / 3600 | 0) % 24,
+          (s / 60 | 0) % 60,
+          s % 60
+        ].forEach((v, i) => {
+
+          const e = $('#' + 'dhms'[i]);
+
+          const txt = String(v).padStart(2, '0');
+
+          if (e.textContent !== txt) {
+
+            e.textContent = txt;
+
+            e.classList.remove('tick');
+
+            void e.offsetWidth;
+
+            e.classList.add('tick');
+
+          }
+
+        });
+
+      }
+
+      // FINAL 10 SECONDS
+
+      else if (left > 0) {
+
+        setPhase('final');
+
+        number(
+          Math.ceil(left / 1000),
+          'num pulse'
+        );
+
+        $('#bg').style.opacity =
+          .35 * left / 10000;
+
+      }
+
+      // MIDNIGHT CELEBRATION
+
+      else {
+
+        // Late visitors skip straight to greeting.
+
+        if (!party) {
+
+          party =
+            left < -1500
+              ? now() - 3000
+              : TARGET;
+
+        }
+
+        const e = now() - party;
+
+        // GIANT ZERO ZOOM
+
+        if (e < 1000 && !calm) {
+
+          setPhase('zero');
+
+          number(0, 'num zoom');
+
+        } else {
+
+          setPhase('party');
+
+          $('#fromRobo').classList.toggle(
+            'on',
+            e >= 3000
+          );
+
+          $('#greet').classList.toggle(
+            'on',
+            calm || e >= 4200
+          )
+
+          $('#everyoneReveal').classList.toggle(
+            'on',
+            calm || e >= 5200
+          );
+
+          // 3. QUOTE
+
+          $('#quote').classList.toggle(
+            'on',
+            calm || e >= 6000
+          );
+
+          $('#continueBtn').classList.toggle(
+            'show',
+            calm || e >= 10000
+          );
+
+          $('#continueBtn').onclick = () => {
+            window.location.href = 'second.html';
+          };
+
+          // FIREWORKS LAUNCH
+
+          if (t > nextRocket) {
+
+            const opening = e < 3000;
+
+            for (
+              let i = opening ? (small ? 4 : 7) : 1;
+              i--;
+            ) {
+              launch();
+            }
+
+            nextRocket =
+              t +
+              (
+                calm
+                  ? 3000
+                  : opening
+                  ? 650
+                  : e < 12000
+                  ? 600
+                  : R(800, 1500)
+              );
+
+          }
+
+        }
+
+      }
+
+    }
+
+    function number(n, cls) {
+
+      if (shown === cls + n) return;
+
+      shown = cls + n;
+
+      const el = $('#num');
+
+      el.textContent = n;
+
+      el.className = '';
+
+      void el.offsetWidth;
+
+      el.className = cls;
+
+      if (n) tone(660, .15, .12);
+
+    }
+
+    function loop(t) {
+
+      const dt = Math.min(
+        (t - last) / 16.7 || 1,
+        3
+      );
+
+      last = t;
+
+      state(t);
+
+      draw(t, dt);
+
+      requestAnimationFrame(loop);
+
+    }
+
+    requestAnimationFrame(loop);
+
+  </script>
+
+</body>
+</html>

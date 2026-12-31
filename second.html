@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A New Year Surprise · 2027</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(8px, 1.5vh, 16px);
+  padding:
+    max(15px, env(safe-area-inset-top))
+    12px
+    max(15px, env(safe-area-inset-bottom));
+
+  text-align: center;
+  color: #fbf7ff;
+
+  font: 300 16px/1.5 Outfit, system-ui, sans-serif;
+
+  background:
+    radial-gradient(60% 50% at 30% 20%, #35166688, transparent),
+    radial-gradient(60% 50% at 75% 75%, #12336c88, transparent),
+    linear-gradient(#08061a, #170b33) #08061a;
+}
+
+h1 {
+  font: 700 clamp(2rem, 7vw, 3.4rem)/1.1
+    "Cormorant Garamond", Georgia, serif;
+
+  color: #ffd77a;
+  text-shadow: 0 0 24px #ffc24a88;
+}
+
+.star {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+
+  background: #ffe9b0;
+  box-shadow: 0 0 8px #ffd77a;
+
+  pointer-events: none;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: .15;
+    transform: scale(.5);
+  }
+}
+
+#msg {
+  min-height: 3.2em;
+  width: min(560px, 92vw);
+  padding: 0 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font: italic 600 clamp(1.2rem, 4.5vw, 1.8rem)/1.35
+    "Cormorant Garamond", Georgia, serif;
+
+  overflow-wrap: break-word;
+  text-shadow: 0 0 18px #ffd77a;
+
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .5s, transform .5s;
+}
+
+#msg.on {
+  opacity: 1;
+  transform: none;
+}
+
+#bunch {
+  position: relative;
+
+  width: min(340px, 94vw);
+  height: min(320px, 42vh);
+  min-height: 220px;
+
+  flex-shrink: 0;
+
+  margin-top: -4px;
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+#bunch svg {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+  pointer-events: none;
+}
+
+#bunch path {
+  fill: none;
+  stroke: #ffe6a8;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: .85;
+}
+
+.b {
+  position: absolute;
+
+  width: 35%;
+  aspect-ratio: 4 / 5;
+
+  border: 0;
+  cursor: pointer;
+
+  border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+
+  background:
+    radial-gradient(circle at 32% 26%, #fff9 0 6%, transparent 22%),
+    radial-gradient(
+      circle at 40% 35%,
+      var(--c),
+      color-mix(in srgb, var(--c), #12062c 45%)
+    );
+
+  box-shadow: 0 0 28px -4px var(--c);
+
+  animation: sway 3.6s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+.b::after {
+  content: "";
+
+  position: absolute;
+  left: calc(50% - 6px);
+  bottom: -7px;
+
+  border: 6px solid transparent;
+  border-top: 0;
+  border-bottom: 9px solid var(--c);
+}
+
+.tie {
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+
+  width: 0;
+  height: 0;
+}
+
+.b:hover {
+  filter: brightness(1.15);
+}
+
+.b:focus-visible,
+#next:focus-visible {
+  outline: 2px solid #5cd6ff;
+  outline-offset: 4px;
+}
+
+@keyframes sway {
+  50% {
+    translate: 4px -7px;
+    rotate: 3deg;
+  }
+}
+
+.b.pop {
+  pointer-events: none;
+  animation: pop .25s ease-out forwards;
+}
+
+@keyframes pop {
+  60% {
+    scale: 1.3;
+    opacity: 1;
+  }
+
+  100% {
+    scale: 1.5;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.bit {
+  position: fixed;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 2px;
+  pointer-events: none;
+
+  animation: burst .9s cubic-bezier(.1, .7, .4, 1) forwards;
+}
+
+@keyframes burst {
+  to {
+    transform:
+      translate(var(--x), var(--y))
+      rotate(400deg)
+      scale(.2);
+
+    opacity: 0;
+  }
+}
+
+#next {
+  font: 500 1.1rem Outfit, system-ui, sans-serif;
+
+  color: #24104a;
+
+  background:
+    linear-gradient(100deg, #ffd77a, #fff1bd, #ffc45e);
+
+  border: 0;
+  border-radius: 99px;
+
+  padding: 15px 34px;
+  cursor: pointer;
+
+  box-shadow: 0 0 28px #ffc24a77;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(20px) scale(.9);
+
+  transition: opacity .6s, transform .6s, visibility .6s;
+}
+
+#next.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+#next.on:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 44px #ffd77acc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  #bunch,
+  .b,
+  .bit {
+    animation: none !important;
+  }
+
+  #msg,
+  #next {
+    transition: opacity .3s ease, transform .3s ease,
+                visibility .3s ease !important;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  #bunch {
+    width: 88vw;
+    height: 38dvh;
+    min-height: 210px;
+  }
+
+  .b {
+    width: 34%;
+  }
+
+  #next {
+    padding: 13px 25px;
+    font-size: 1rem;
+  }
+}
+
+/* LANDSCAPE MOBILE */
+@media (max-height: 500px) and (orientation: landscape) {
+  body {
+    justify-content: flex-start;
+    gap: 6px;
+    padding-top: 8px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  #bunch {
+    width: min(280px, 55vw);
+    height: 220px;
+    min-height: 180px;
+  }
+
+  #msg {
+    min-height: 2.5em;
+    font-size: 1.15rem;
+  }
+
+  #next {
+    padding: 10px 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>A Surprise for You</h1>
+
+<p>Pop each balloon to open your New Year wishes</p>
+
+<p id="msg" role="status" aria-live="polite"></p>
+
+<div id="bunch">
+
+  <svg aria-hidden="true">
+    <g id="strings"></g>
+
+    <circle
+      id="knot"
+      r="7"
+      fill="#ffd77a"
+      style="filter:drop-shadow(0 0 8px #ffd77a)"
+    />
+  </svg>
+
+</div>
+
+<button id="next" disabled>
+  Message For You →
+</button>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const balloons = [
+  [2, 18, "#ff5fa2", "May happiness follow you everywhere! ❤️"],
+  [21, 1, "#ffc24a", "May all your dreams come true! ✨"],
+  [44, 3, "#4cc9ff", "Wishing you endless success and prosperity! 🌟"],
+  [63, 20, "#a77bff", "May your life always be filled with love and beautiful memories! 💜"]
+];
+
+let popped = 0;
+let timer;
+let animationFrame;
+
+
+/* BACKGROUND STARS */
+
+for (let i = 0; i < 40; i++) {
+  const star = document.createElement("i");
+
+  star.className = "star";
+
+  star.style.cssText = `
+    left: ${Math.random() * 100}%;
+    top: ${Math.random() * 100}%;
+    animation-delay: ${-Math.random() * 3}s;
+  `;
+
+  document.body.append(star);
+}
+
+
+/* CREATE BALLOONS */
+
+const items = balloons.map(([left, top, colour, wish], index) => {
+
+  const balloon = document.createElement("button");
+
+  balloon.className = "b";
+
+  balloon.setAttribute("aria-label", `Pop balloon ${index + 1}`);
+
+  balloon.style.cssText = `
+    left: ${left}%;
+    top: ${top}%;
+    --c: ${colour};
+    --d: ${-index * .9}s;
+    z-index: ${index % 2 + 1};
+  `;
+
+  const tie = document.createElement("span");
+  tie.className = "tie";
+
+  balloon.append(tie);
+  $("bunch").append(balloon);
+
+  const path = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "path"
+  );
+
+  $("strings").append(path);
+
+  const item = {
+    el: balloon,
+    tie,
+    path,
+    done: false
+  };
+
+  balloon.addEventListener("click", () => {
+    pop(item, colour, wish);
+  });
+
+  return item;
+});
+
+
+/* DYNAMIC STRING POSITION */
+
+function draw() {
+
+  const box = $("bunch").getBoundingClientRect();
+
+  const knotX = box.width / 2;
+  const knotY = box.height * .93;
+
+  $("knot").setAttribute("cx", knotX);
+  $("knot").setAttribute("cy", knotY);
+
+  for (const { tie, path, done } of items) {
+
+    if (done) continue;
+
+    const rect = tie.getBoundingClientRect();
+
+    const x = rect.left - box.left;
+    const y = rect.top - box.top;
+
+    const mid = (y + knotY) / 2;
+
+    path.setAttribute(
+      "d",
+      `M ${x},${y}
+       C ${x},${mid + 20}
+         ${knotX},${mid - 10}
+         ${knotX},${knotY}`
+    );
+  }
+
+  animationFrame = requestAnimationFrame(draw);
+}
+
+draw();
+
+
+/* POP BALLOON */
+
+function pop(item, colour, wish) {
+
+  if (item.done) return;
+
+  item.done = true;
+  item.el.disabled = true;
+
+  const rect = item.el.getBoundingClientRect();
+
+  for (let i = 0; i < 34; i++) {
+
+    const bit = document.createElement("i");
+
+    const angle = i / 34 * Math.PI * 2;
+    const distance = 50 + Math.random() * 100;
+
+    bit.className = "bit";
+
+    bit.style.cssText = `
+      left: ${rect.left + rect.width / 2}px;
+      top: ${rect.top + rect.height / 2}px;
+      background: ${i % 3 ? colour : "#ffd77a"};
+      --x: ${Math.cos(angle) * distance}px;
+      --y: ${Math.sin(angle) * distance + 40}px;
+    `;
+
+    document.body.append(bit);
+
+    setTimeout(() => bit.remove(), 900);
+  }
+
+  item.el.classList.add("pop");
+  item.path.remove();
+
+  const message = $("msg");
+
+  message.textContent = wish;
+  message.classList.add("on");
+
+  clearTimeout(timer);
+
+  timer = setTimeout(() => {
+    message.classList.remove("on");
+  }, 3000);
+
+  popped++;
+
+  if (popped === items.length) {
+
+    $("next").disabled = false;
+    $("next").classList.add("on");
+
+  }
+}
+
+$("next").addEventListener("click", () => {
+  window.location.href = "message.html";
+});
+
+</script>
+
+</body>
+</html>

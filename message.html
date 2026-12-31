@@ -1,0 +1,504 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Special Message For You · 2027</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #ffd77a;
+  --champ: #fff1bd;
+  --ink: #fbf7ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  text-align: center;
+  color: var(--ink);
+  font: 300 clamp(1rem, 2.4vw, 1.08rem)/1.8 Outfit, system-ui, sans-serif;
+  background: #08061a radial-gradient(60% 50% at 20% 15%, #4a1d8055, transparent) fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(50% 45% at 80% 75%, #173c8066, transparent),
+    linear-gradient(#08061a, #170b33);
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+  margin: auto;
+  padding:
+    calc(56px + env(safe-area-inset-top, 0px))
+    16px
+    calc(48px + env(safe-area-inset-bottom, 0px));
+}
+
+.glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(520px, 100%);
+  height: 340px;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, #ffd77a55, #ffd77a11 55%, transparent);
+  animation: glow 2.4s .4s both;
+  pointer-events: none;
+}
+
+@keyframes glow {
+  from {
+    opacity: 0;
+    scale: .1;
+  }
+}
+
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  line-height: 1.15;
+  color: var(--gold);
+}
+
+h1 {
+  font-size: clamp(2.1rem, 7vw, 3.8rem);
+  text-shadow: 0 0 26px #ffc24a88;
+}
+
+h2 {
+  font-size: clamp(2rem, 6.5vw, 3.2rem);
+  color: var(--champ);
+  text-shadow: 0 0 22px #ffd77a77;
+  margin-bottom: 22px;
+}
+
+h3 {
+  font-size: clamp(1.45rem, 4.5vw, 1.9rem);
+  margin-bottom: 12px;
+}
+
+.in {
+  animation: in 1.3s cubic-bezier(.2,.7,.3,1) var(--d) both;
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(.94);
+    filter: blur(6px);
+  }
+}
+
+.card {
+  width: 100%;
+  margin-top: 40px;
+  padding: clamp(26px, 6vw, 56px) clamp(18px, 5vw, 52px);
+  border: 1px solid #ffd77a77;
+  border-radius: 30px;
+  background: #170b33b3;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 60px #ffd77a2e,
+    0 24px 60px #0008,
+    inset 0 0 40px #9d7bff1f;
+  overflow-wrap: break-word;
+}
+
+.card p + p {
+  margin-top: 1.1em;
+}
+
+.rule {
+  width: 140px;
+  height: 1px;
+  margin: 34px auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.family {
+  padding: 28px 18px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #ffd77a1f, #9d7bff14);
+  border: 1px solid #ffd77a44;
+  overflow-wrap: break-word;
+}
+
+.sign {
+  position: relative;
+  display: inline-block;
+  margin-top: 30px;
+  padding: 0 34px;
+}
+
+.sign b {
+  display: block;
+  font: 400 clamp(2.6rem, 9vw, 3.6rem)/1.4 "Great Vibes", cursive;
+  color: var(--gold);
+  text-shadow: 0 0 18px #ffc24a99;
+}
+
+.sign i {
+  position: absolute;
+  font-style: normal;
+  color: var(--champ);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: .15;
+    scale: .5;
+  }
+}
+
+.last {
+  margin-top: 44px;
+  font: italic 600 clamp(1.3rem, 4.5vw, 1.7rem)/1.4 "Cormorant Garamond", Georgia, serif;
+  color: var(--champ);
+}
+
+.heart {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 1.6rem;
+  color: var(--gold);
+  animation: beat 2s ease-in-out infinite;
+}
+
+@keyframes beat {
+  15% { scale: 1.3; }
+  30% { scale: 1; }
+}
+
+.js .rv {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 1.2s, translate 1.2s;
+}
+
+.js .rv.on {
+  opacity: 1;
+  translate: 0;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+  main {
+    padding:
+      calc(32px + env(safe-area-inset-top, 0px))
+      14px
+      calc(30px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .card {
+    margin-top: 25px;
+    padding: 25px 18px;
+    border-radius: 22px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 9vw, 2.7rem);
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+    margin-bottom: 18px;
+  }
+
+  h3 {
+    font-size: clamp(1.4rem, 6vw, 1.7rem);
+  }
+
+  .family {
+    padding: 22px 15px;
+  }
+
+  .rule {
+    width: 110px;
+    margin: 26px auto;
+  }
+
+  .sign {
+    padding: 0 20px;
+  }
+
+  .last {
+    margin-top: 30px;
+  }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 360px) {
+  body {
+    font-size: .95rem;
+  }
+
+  main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .card {
+    padding: 22px 14px;
+  }
+
+  .family {
+    padding: 18px 12px;
+  }
+}
+
+/* LANDSCAPE MOBILE */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  main {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .card {
+    margin-top: 20px;
+  }
+
+  .glow {
+    height: 220px;
+  }
+
+  .last {
+    margin-top: 24px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .rv {
+    opacity: 1;
+    translate: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main>
+  <div class="glow"></div>
+
+  <header>
+    <h1 class="in" style="--d:1.4s">A Special Message For You</h1>
+    <p class="in" style="--d:2.2s">For You &amp; Your Beautiful Family ❤️</p>
+  </header>
+
+  <article class="card in" style="--d:3.1s">
+
+    <h2>Happy New Year 2027!</h2>
+
+    <p>As we welcome 2027, I wish you and your entire family a wonderful year ahead. May your home always be filled with warmth, laughter and the comfort of being together.</p>
+
+    <p>May each member of your family find new opportunities, achieve their goals and create beautiful memories along the way. May the year bring good health to your loved ones, strength during difficult times and countless reasons to celebrate the little moments of life.</p>
+
+    <p>Here’s wishing you a year where family bonds grow stronger, dreams find new directions and every day brings something worth cherishing.</p>
+
+    <div class="rule"></div>
+
+    <section class="family rv">
+      <h3>To You &amp; Your Beautiful Family ❤️</h3>
+      <p>Sending my warmest wishes to every member of your family. May you always stand beside one another, share every smile, overcome every challenge together and make 2027 a year to remember.</p>
+    </section>
+
+    <div class="sign rv">
+      <p>With Warmest Regards,</p>
+      <b>Robo ❤️</b>
+      <i aria-hidden="true" style="left:0;top:20%">✦</i>
+      <i aria-hidden="true" style="right:0;top:45%;animation-delay:-.8s">✧</i>
+      <i aria-hidden="true" style="left:12%;bottom:4%;animation-delay:-1.6s">✦</i>
+    </div>
+
+  </article>
+
+  <footer class="rv">
+    <p class="last">May your 2027 be as beautiful as your dreams. ✨</p>
+    <span class="heart" aria-hidden="true">♥</span>
+  </footer>
+
+</main>
+
+<script>
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.documentElement.classList.add('js');
+
+const io = new IntersectionObserver(list => {
+  list.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('on');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: .2 });
+
+document.querySelectorAll('.rv').forEach(e => io.observe(e));
+
+const cv = document.getElementById('sky');
+const x = cv.getContext('2d');
+
+let W, H, sparks = [], next = 6000, begin;
+
+const R = (a, b) => a + Math.random() * (b - a);
+
+const dots = Array.from(
+  { length: innerWidth < 700 ? 55 : 110 },
+  () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: R(.5, 1.8),
+    p: R(0, 6),
+    v: R(.004, .016)
+  })
+);
+
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+
+  W = innerWidth;
+  H = innerHeight;
+
+  cv.width = W * d;
+  cv.height = H * d;
+
+  x.setTransform(d, 0, 0, d, 0, 0);
+
+  if (calm) draw(0);
+}
+
+function dot(px, py, r, c, a) {
+  x.globalAlpha = a;
+  x.fillStyle = c;
+  x.beginPath();
+  x.arc(px, py, r, 0, 7);
+  x.fill();
+}
+
+function burst(px, py, n, speed, colour) {
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.283;
+    const s = speed * R(.4, 1);
+
+    sparks.push({
+      x: px,
+      y: py,
+      vx: Math.cos(a) * s,
+      vy: Math.sin(a) * s,
+      c: colour,
+      l: 1
+    });
+  }
+}
+
+function draw(t) {
+  x.clearRect(0, 0, W, H);
+
+  for (const d of dots) {
+    const y = ((d.y * H - t * d.v) % H + H) % H;
+
+    dot(
+      d.x * W + Math.sin(t / 2000 + d.p) * 10,
+      y,
+      d.r,
+      '#ffd77a',
+      .4 + .35 * Math.sin(t / 700 + d.p)
+    );
+  }
+
+  for (const s of sparks) {
+    s.x += s.vx;
+    s.y += s.vy;
+    s.vx *= .98;
+    s.vy = s.vy * .98 + .012;
+    s.l -= .008;
+
+    dot(s.x, s.y, 1.8, s.c, Math.max(s.l, 0) * .7);
+  }
+
+  sparks = sparks.filter(s => s.l > 0);
+  x.globalAlpha = 1;
+}
+
+function loop(t) {
+  if (begin === undefined) {
+    begin = t;
+    next = t + 5000;
+  }
+
+  if (t > next) {
+    burst(
+      R(.1, .9) * W,
+      R(.08, .4) * H,
+      36,
+      R(2, 3.4),
+      ['#ffd77a', '#fff1bd', '#a77bff', '#ff8fc0'][Math.random() * 4 | 0]
+    );
+
+    next = t + R(2800, 5000);
+  }
+
+  draw(t);
+  requestAnimationFrame(loop);
+}
+
+addEventListener('resize', size);
+size();
+
+if (!calm) {
+  requestAnimationFrame(loop);
+
+  setTimeout(() => {
+    burst(W / 2, Math.min(170, H * .3), 60, 4.5, '#ffd77a');
+  }, 900);
+}
+</script>
+
+</body>
+</html>
