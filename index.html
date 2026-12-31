@@ -19,8 +19,10 @@
     html, body {
       width: 100%;
       height: 100%;
+      margin: 0;
       overflow: hidden;
       background: #08061a;
+      overscroll-behavior-y: auto;
     }
 
     iframe {
@@ -28,6 +30,8 @@
       height: 100%;
       border: none;
       display: block;
+      overscroll-behavior-y: auto;
+      touch-action: pan-y;
     }
 
     #musicBtn {
@@ -67,6 +71,23 @@
     const music = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
     const pageFrame = document.getElementById("pageFrame");
+
+    // Allow mobile pull-to-refresh
+    document.documentElement.style.overscrollBehaviorY = "auto";
+    document.body.style.overscrollBehaviorY = "auto";
+
+    pageFrame.addEventListener("load", () => {
+      try {
+        const childDoc = pageFrame.contentDocument;
+
+        if (childDoc) {
+            childDoc.documentElement.style.overscrollBehaviorY = "auto";
+            childDoc.body.style.overscrollBehaviorY = "auto";
+        }
+      } catch (error) {
+        console.log("Iframe loaded");
+      }
+    });
 
     music.volume = 0.25;
 
